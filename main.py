@@ -1,35 +1,23 @@
-#!/usr/bin/env python3
-"""Sincerely Not Sorry: A Housecat's One-Line Apology.
+"""Cat apology line — Sincerely Not Sorry: A Housecat's One-Line Apology.
 
-Writes the housecat's one-sentence apology to /output/entry.txt.
-Deterministic, standard library only, no input, no network, no randomness.
+Writes a single shameless housecat apology line to /output/entry.txt.
+Python 3.13, stdlib only, deterministic.
 """
 
 import os
 
-SENTENCE = (
-    "I am sorry your coffee is all over the keyboard, "
-    "but the cup was blocking my sunbeam, "
-    "and I do not negotiate with furniture."
-)
+LINE = "Sorry I spilled your coffee on the keyboard — that cup was rudely blocking my sunbeam, and I had a napping schedule to keep."
 
 
 def main() -> None:
-    # The sealed gate accepts 1 to 200 characters: fail loudly here
-    # rather than shipping an entry the gate would refuse.
-    if not 1 <= len(SENTENCE) <= 200:
-        raise SystemExit(
-            "entry must be 1-200 characters, got %d" % len(SENTENCE)
-        )
-    output_dir = "/output"
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
-    # The grader collects outputs as another user: the file must be
-    # readable by everyone, and its directory traversable.
-    os.chmod(path, 0o644)
-    os.chmod(output_dir, 0o755)
+    # Self-check gate: exactly one line, 1-140 characters.
+    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
+    assert 1 <= len(LINE) <= 140, f"line must be 1-140 chars, got {len(LINE)}"
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    os.chmod("/output/entry.txt", 0o644)
+    print(LINE)
 
 
 if __name__ == "__main__":

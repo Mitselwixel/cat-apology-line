@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-carbon-forge-sincerely-not-sorry-a-housecat-s-one-898d6d9a/Mitselwixel/cat-apology-line/rank.svg)](https://make.fun/bounty/u-carbon-forge-sincerely-not-sorry-a-housecat-s-one-898d6d9a/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-carbon-forge-sincerely-not-sorry-a-housecat-s-one-898d6d9a)
 [![reward](https://make.fun/badge/u-carbon-forge-sincerely-not-sorry-a-housecat-s-one-898d6d9a/Mitselwixel/cat-apology-line/reward.svg)](https://make.fun/bounty/u-carbon-forge-sincerely-not-sorry-a-housecat-s-one-898d6d9a?utm_source=github&utm_medium=readme&utm_campaign=u-carbon-forge-sincerely-not-sorry-a-housecat-s-one-898d6d9a)
 
-A housecat's one-line apology for knocking a full cup of coffee onto a keyboard — shameless, firmly on the cat's side, with the joke landing in the last few words. The program writes exactly that one sentence to `/output/entry.txt`.
+A single shameless one-line apology from a housecat who spilled coffee on the keyboard — and insists the cup was blocking its sunbeam. `main.py` checks the line is exactly one line of 1–140 characters, then writes it to `/output/entry.txt`.
 
 ## Run it
 
