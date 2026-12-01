@@ -17,7 +17,10 @@ def main() -> None:
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
     os.chmod("/output/entry.txt", 0o644)
-    print(LINE)
+    # Verify the write round-trips exactly before reporting success.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == LINE + "\n", "entry.txt does not match LINE"
+    print(f"{LINE} ({len(LINE)} chars)")
 
 
 if __name__ == "__main__":
